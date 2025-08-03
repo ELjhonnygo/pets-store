@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Pets - Todo para tu mascota feliz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Confetti animado -->
+    <div id="confetti-container"></div>
+    
+    <!-- Mascotas flotantes -->
+    <div class="floating-pets" style="top: 20%; left: 10%; animation-delay: 0s;">🐕</div>
+    <div class="floating-pets" style="top: 70%; left: 80%; animation-delay: 3s;">🐈</div>
+    
+    <header>
+        <h1 class="logo">Happy Pets</h1>
+        <p class="slogan">Porque ellos también merecen lo mejor</p>
+    </header>
+    
+    <nav id="main-nav">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link" data-category="all"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="#" class="nav-link" data-category="perros"><i class="fas fa-dog"></i> Perros</a></li>
+                <li><a href="#" class="nav-link" data-category="gatos"><i class="fas fa-cat"></i> Gatos</a></li>
+                <li><a href="#" class="nav-link" data-category="peces"><i class="fas fa-fish"></i> Peces</a></li>
+                <li><a href="#" class="nav-link" data-category="aves"><i class="fas fa-dove"></i> Aves</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="login-btn"><i class="fas fa-user"></i> Iniciar sesión</button>
+                <button id="register-btn">Registrarse</button>
+            </div>
+            <button class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+    
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Haz feliz a tu mascota</h2>
+                <p>Descubre nuestra selección premium de alimentos, juguetes y accesorios</p>
+                <a href="#" class="btn btn-primary" id="view-products">Ver productos</a>
+            </div>
+        </section>
+        
+        <section class="categories">
+            <div class="section-title">
+                <h2>Nuestras Categorías</h2>
+                <p>Todo lo que necesitas para tu compañero</p>
+            </div>
+            
+            <div class="category-grid">
+                <!-- Dinámicamente generado desde JS -->
+            </div>
+        </section>
+        
+        <section class="products">
+            <div class="section-title">
+                <h2 id="products-title">Todos los productos</h2>
+                <div class="category-filter">
+                    <select id="subcategory-filter">
+                        <option value="all">Todos</option>
+                        <option value="alimento">Alimentos</option>
+                        <option value="accesorio">Accesorios</option>
+                        <option value="juguete">Juguetes</option>
+                        <option value="cuidado">Cuidado</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Dinámicamente generado desde JS -->
+            </div>
+        </section>
+        
+        <section class="testimonials">
+            <div class="section-title">
+                <h2>Lo que dicen nuestros clientes</h2>
+                <p>Y lo más importante, ¡lo que dicen sus mascotas!</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-card active">
+                    <p class="quote">Los productos de Happy Pets han cambiado la vida de mi golden retriever. Desde que le compro su alimento premium, tiene más energía y su pelaje brilla como nunca.</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Cliente">
+                        <div class="author-info">
+                            <h4>María González</h4>
+                            <p>Dueña de Max</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="quote">La cama ortopédica que compré para mi gato mayor ha hecho maravillas. Ahora duerme mejor y ya no se queja al levantarse. ¡Gracias Happy Pets!</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente">
+                        <div class="author-info">
+                            <h4>Carlos Mendoza</h4>
+                            <p>Dueño de Mishi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-nav">
+                <span class="active"></span>
+                <span></span>
+            </div>
+        </section>
+        
+        <section class="newsletter">
+            <div class="newsletter-container">
+                <h2>¡Únete a nuestra comunidad de amantes de mascotas!</h2>
+                <p>Recibe ofertas exclusivas, consejos de cuidado y novedades directamente en tu correo.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Suscribirse</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de autenticación -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-forms">
+                <form id="login-form" class="auth-form active">
+                    <h3>Iniciar sesión</h3>
+                    <div class="form-group">
+                        <label for="login-email">Correo electrónico</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn">Ingresar</button>
+                    <p class="auth-switch">¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+                </form>
+                
+                <form id="register-form" class="auth-form">
+                    <h3>Crear cuenta</h3>
+                    <div class="form-group">
+                        <label for="register-name">Nombre completo</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Correo electrónico</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">Teléfono</label>
+                        <input type="tel" id="register-phone">
+                    </div>
+                    <button type="submit" class="btn">Registrarse</button>
+                    <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de checkout -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Finalizar compra</h2>
+            <div class="checkout-steps">
+                <!-- Paso 1: Información de envío -->
+                <div class="checkout-step active" id="step-1">
+                    <h3>Información de envío</h3>
+                    <form id="shipping-form">
+                        <div class="form-group">
+                            <label for="shipping-name">Nombre completo</label>
+                            <input type="text" id="shipping-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-email">Correo electrónico</label>
+                            <input type="email" id="shipping-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-address">Dirección</label>
+                            <input type="text" id="shipping-address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-city">Ciudad</label>
+                            <input type="text" id="shipping-city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-zip">Código postal</label>
+                            <input type="text" id="shipping-zip" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-phone">Teléfono</label>
+                            <input type="tel" id="shipping-phone" required>
+                        </div>
+                        <div class="checkout-actions">
+                            <button type="button" class="btn btn-next" data-next="step-2">Continuar</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Paso 2: Método de pago -->
+                <div class="checkout-step" id="step-2">
+                    <h3>Método de pago</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <input type="radio" id="payment-card" name="payment" value="card" checked>
+                            <label for="payment-card">
+                                <i class="fas fa-credit-card"></i> Tarjeta de crédito/débito
+                            </label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="payment-paypal" name="payment" value="paypal">
+                            <label for="payment-paypal">
+                                <i class="fab fa-paypal"></i> PayPal
+                            </label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="payment-transfer" name="payment" value="transfer">
+                            <label for="payment-transfer">
+                                <i class="fas fa-university"></i> Transferencia bancaria
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Detalles de tarjeta -->
+                    <div id="card-details" class="payment-details">
+                        <div class="form-group">
+                            <label for="card-number">Número de tarjeta</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry">Fecha de expiración</label>
+                                <input type="text" id="card-expiry" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvc">CVC</label>
+                                <input type="text" id="card-cvc" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">Nombre en la tarjeta</label>
+                            <input type="text" id="card-name">
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <button type="button" class="btn btn-prev" data-prev="step-1">Atrás</button>
+                        <button type="button" class="btn btn-next" data-next="step-3">Continuar</button>
+                    </div>
+                </div>
+                
+                <!-- Paso 3: Revisar y confirmar -->
+                <div class="checkout-step" id="step-3">
+                    <h3>Resumen del pedido</h3>
+                    <div class="order-summary">
+                        <div class="order-items">
+                            <!-- Aquí se mostrarán los productos del carrito -->
+                        </div>
+                        <div class="order-totals">
+                            <div class="order-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0</span>
+                            </div>
+                            <div class="order-row">
+                                <span>Envío:</span>
+                                <span id="shipping-cost">$0</span>
+                            </div>
+                            <div class="order-row total">
+                                <span>Total:</span>
+                                <span id="order-total">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-info">
+                        <h4>Información de envío</h4>
+                        <p id="shipping-info-text"></p>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <h4>Método de pago</h4>
+                        <p id="payment-info-text"></p>
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <button type="button" class="btn btn-prev" data-prev="step-2">Atrás</button>
+                        <button type="button" class="btn btn-primary" id="confirm-order">Confirmar pedido</button>
+                    </div>
+                </div>
+                
+                <!-- Paso 4: Confirmación -->
+                <div class="checkout-step" id="step-4">
+                    <div class="order-confirmation">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>¡Pedido confirmado!</h3>
+                        <p>Gracias por tu compra en Happy Pets.</p>
+                        <p>Hemos enviado los detalles a tu correo electrónico.</p>
+                        <p id="order-number">Número de pedido: #HP-0000</p>
+                        <button type="button" class="btn" id="close-checkout">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Happy Pets</h3>
+                <p>Tienda online especializada en productos premium para mascotas. Hacemos felices a tus compañeros peludos.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Enlaces rápidos</h3>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Productos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="#">Perros</a></li>
+                    <li><a href="#">Gatos</a></li>
+                    <li><a href="#">Peces</a></li>
+                    <li><a href="#">Aves</a></li>
+                    <li><a href="#">Roedores</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. MEDELLIN</li>
+                    <li><i class="fas fa-phone"></i> +57 320 7583265</li>
+                    <li><i class="fas fa-envelope"></i> JIJI@happypets.cl</li>
+                    <li><i class="fas fa-clock"></i> Lunes a Viernes: 9:00 - 10:00</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Happy Pets. Todos los derechos reservados. | Diseñado con ❤️ y 🐾 para mascotas felices</p>
+        </div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
